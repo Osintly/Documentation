@@ -1,28 +1,74 @@
 ---
-title: Free search previews
-description: Try a limited pseudonym or email search without an account or app subscription.
+title: Free searches
+description: Run a pseudonym or email search without a subscription, see part of the results, and unlock the rest once.
 icon: gift
 ---
 
-You can try Osintly from the [Search page](https://osint.ly/search) without creating an account. Free searches are **previews**, not full saved investigations. Signed-in users without an active app subscription can use them too.
+You can try Osintly from the [Search page](https://osint.ly/search) without an app subscription, with or without an account. A free search runs the same modules as a full search, but most of its results stay locked until you unlock them.
 
 ## What is available
 
 - **Inputs:** pseudonyms and email addresses only. For a domain or IP address, use [Domain Intelligence](/tools-reference/domain-intelligence) or [IP Intelligence](/tools-reference/ip-intelligence) instead.
-- **Results:** a limited view of module cards and account/breach summaries. Raw leak datasets, exports, AI analysis, and full result details are not included.
-- **Freshness:** Osintly prefers cached results when available. A preview may show data collected during an earlier search.
-- **Access:** the preview link works in the same browser session for 15 minutes. It is not added to your account's search history.
+- **Sources:** every module, breached accounts, and registered accounts for an email address. Raw leak datasets are not searched.
+- **Freshness:** Osintly prefers cached results when available, so a free search may show data collected during an earlier search.
+- **Not included:** exports, AI analysis, annotations, and [temporary search](/search-analysis/osint-search#temporary-search).
+
+Accounts with an active paid app plan run full searches instead.
 
 ## How to run one
 
 1. Enter a pseudonym or email address on [osint.ly/search](https://osint.ly/search).
 2. Select **Run free preview** and complete the human-verification challenge.
-3. Open the limited results page. To retain a full investigation, use an eligible paid app subscription and run a regular search.
+3. The results page opens and fills in as sources respond.
+
+## What you see
+
+Results arrive locked while the search runs; the bar at the bottom counts them as they are found. Once the search ends, part of them opens:
+
+| Results found | Profiles shown free |
+| --- | --- |
+| 0–1 | 0 |
+| 2–9 | 1 |
+| 10–19 | 2 |
+| 20 or more | 3 |
+
+The header shows how many are visible, for example **3 of 85 shown**. Osintly picks the most complete profiles to show.
+
+- **Breached accounts:** the 3 most recent breaches are shown; the others are locked.
+- **Registered accounts:** the first 6 accounts found are shown; the others are locked.
+- **Locked profiles:** the platform, its logo, the profile picture, statistics and dates stay visible. Other values are replaced with blurred placeholders, and locations are left off the map.
+
+Select any locked item, **Unlock all**, or **Unlock full report** to see the unlock options.
+
+## Unlock the results
+
+- **Unlock this search:** a one-time payment of **€2.99** unlocks every result of this search and keeps it in your account. You need a free Osintly account: if you are signed out, you are asked to create one first, then the payment starts.
+- **A paid plan:** for example Standard, with 25 searches a month for €9.99/month. Compare every plan on [osint.ly/pricing](https://osint.ly/pricing).
+
+The report unlocks the search you just ran; it does not run a new one, so it has the same sources and no leak datasets. After payment, the full result page opens and the search stays in your [History](/guides/history). Only the browser that ran the free search can buy its report, within the 15 minutes the results link lasts.
+
+If you pay twice for the same report, for example from two tabs, the second payment is refunded in full automatically.
+
+## Waiting line
+
+When free searches are busy, you join a line instead of starting at once. The page shows how many people are ahead of you and an estimated wait. Keep it open: your search starts on its own when your turn comes, and your place is held for 2 minutes.
+
+- **Email me:** if you are signed in, select **Notify me** and close the page. Osintly emails you ("Your free search is ready") when your turn comes and holds your place for 10 minutes from that email. Guests need a free account to use this.
+- **Expiry:** a place expires if the page is closed for 3 minutes without the email option, or after 6 hours of waiting with it. You can then join the line again.
+- **Limits:** one network can hold 3 places at a time and join the line 20 times a day.
+- **Skip the line:** paid searches never wait.
+
+If free searches are paused, people in line keep their place and the line moves again once free searches are back.
 
 ## Limits
 
-Guest previews are limited to **2 in a rolling hour** and **3 in a rolling 24-hour period**, shared by devices using the same IP address. Signed-in accounts have the same per-account limits, even when the IP address changes; a shared network limit of **6 per hour** and **12 per 24 hours** also applies. Service-wide capacity can reduce availability. The Search page shows the remaining allowance, and a limit response includes a retry delay.
+Free searches are limited to **2 in a rolling hour** and **3 in a rolling 24-hour period**:
+
+- **Guests** share these limits with every device on the same network. IPv6 addresses in the same /64 block count as one network.
+- **Signed-in accounts** have the same per-account limits, even when the network changes; a shared network limit of **6 per hour** and **12 per 24 hours** also applies.
+
+Service-wide capacity can reduce availability. The Search page shows the remaining allowance, and a limit response includes a retry delay.
 
 <Note>
-Free previews are a feature of the Osintly website, not the public Search API. The Free API plan currently provides authenticated Radar access; it does not grant full Search API or Tools API execution.
+Free searches are a feature of the Osintly website, not the public Search API. The Free API plan currently provides authenticated Radar access; it does not grant full Search API or Tools API execution.
 </Note>
