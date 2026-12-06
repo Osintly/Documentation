@@ -62,12 +62,11 @@ If free searches are paused, people in line keep their place and the line moves 
 
 ## Limits
 
-Free searches are limited to **2 in a rolling hour** and **3 in a rolling 24-hour period**:
+Free searches have no hourly or daily allowance. The [waiting line](#waiting-line) paces them instead:
 
-- **Guests** share these limits with every device on the same network. IPv6 addresses in the same /64 block count as one network.
-- **Signed-in accounts** have the same per-account limits, even when the network changes; a shared network limit of **6 per hour** and **12 per 24 hours** also applies.
-
-Service-wide capacity can reduce availability. The Search page shows the remaining allowance, and a limit response includes a retry delay.
+- **Per network:** one network can hold 3 places in line at a time and join the line 20 times a day, for guests and signed-in accounts alike. IPv6 addresses in the same /64 block count as one network.
+- **Service-wide:** a limited number of free searches run at the same time. When they are all taken, you wait in line.
+- **Human verification:** every free search starts with a verification challenge.
 
 <Note>
 Free searches are a feature of the Osintly website, not the public Search API. The Free API plan currently provides authenticated Radar access; it does not grant full Search API or Tools API execution.
