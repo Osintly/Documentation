@@ -55,19 +55,18 @@ When free searches are busy, you join a line instead of starting at once. The pa
 
 - **Email me:** if you are signed in, select **Notify me** and close the page. Osintly emails you ("Your free search is ready") when your turn comes and holds your place for 10 minutes from that email. Guests need a free account to use this.
 - **Expiry:** a place expires if the page is closed for 3 minutes without the email option, or after 6 hours of waiting with it. You can then join the line again.
-- **Limits:** one network can hold 3 places at a time and join the line 20 times a day.
+- **Limits:** one network can have one free search running or waiting at a time, and start 20 a day.
 - **Skip the line:** paid searches never wait.
 
 If free searches are paused, people in line keep their place and the line moves again once free searches are back.
 
 ## Limits
 
-Free searches are limited to **2 in a rolling hour** and **3 in a rolling 24-hour period**:
+Free searches have no hourly or daily allowance. The [waiting line](#waiting-line) paces them instead:
 
-- **Guests** share these limits with every device on the same network. IPv6 addresses in the same /64 block count as one network.
-- **Signed-in accounts** have the same per-account limits, even when the network changes; a shared network limit of **6 per hour** and **12 per 24 hours** also applies.
-
-Service-wide capacity can reduce availability. The Search page shows the remaining allowance, and a limit response includes a retry delay.
+- **Per network:** one network can have one free search running or waiting at a time, and start 20 a day, for guests and signed-in accounts alike. IPv6 addresses in the same /64 block count as one network. Once a network has started 20, the search shows a countdown to its next free search and offers a plan: paid searches have no daily limit.
+- **Service-wide:** a limited number of free searches run at the same time. When they are all taken, you wait in line.
+- **Human verification:** every free search starts with a verification challenge.
 
 <Note>
 Free searches are a feature of the Osintly website, not the public Search API. The Free API plan currently provides authenticated Radar access; it does not grant full Search API or Tools API execution.
