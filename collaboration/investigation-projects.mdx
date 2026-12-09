@@ -1,33 +1,36 @@
 ---
-title: Investigation projects
-description: Create shared organization investigations and export preserved legacy projects.
+title: Investigations moved to Canvas
+description: Investigations are now canvases. What was converted, and where to find your former investigations.
 icon: folder-open
 ---
 
-**Investigations** group searches, notes, and files. New investigations are created in an active **organization** workspace. Investigations are no longer included with any individual subscription, including Standard, Pro, and Ultimate. A Personal workspace may still list older Solo and legacy Team investigations, but these are **export-only**: their detail pages cannot be opened and they cannot be edited, receive new searches, or accept uploads.
+**Investigations** have been replaced by [Canvas](/canvas/overview). Canvas keeps the searches, notes and files of an investigation, and adds a graph of the entities you found, evidence tracking and reports.
 
-## Create an organization investigation
+## How your investigations are converted
 
-1. Select an active organization in the workspace menu and open **Investigations**.
-2. Choose **New Investigation**, add a title and description, and save. The organization plan controls how many investigations can be created.
-3. Open the investigation to add searches, write Markdown notes, and upload files. Searches launched in an organization project stay within that organization's history.
+The first time you open **Canvas** in a workspace, Osintly converts the investigations of that workspace into canvases, a few at a time. The page shows "Moving \{n\} investigations into Canvas…", then "\{n\} investigations are now canvases". If a conversion cannot finish, Canvas tries again the next time you open the page.
 
-Organization owners, admins, and members can create and update investigations when the organization is active. Owners and admins can delete them. All organization members can read them. The investigation page has **Searches**, **Files**, and **Notes** tabs. You can filter searches and files by text; Files also supports type filters. Notes support editing and preview.
+- In your **Personal** workspace, the investigations you own are converted.
+- In an **organization**, the organization's investigations are converted.
 
-The list separates **All Investigations**, **Active**, **Completed**, and **Archived**. A project can include a cover image and description. Creation and update dates displayed by Osintly are in **UTC**.
+Each converted canvas keeps:
 
-## Reports and audit history
+| Investigation | Canvas |
+|---|---|
+| Title and description | Title and summary |
+| Status | Completed and Archived are kept, everything else becomes Active |
+| Notes | Canvas notes |
+| Linked searches | Entities, up to 500 (most recent first) |
+| Files | Pictures become image entities, other files become notes. A text file note shows the text of the file. Each original is kept as encrypted evidence, with a custody entry and SHA-256 fingerprint. Files over 10 MB are skipped. |
 
-Use **Export investigation** on the detail page to download a PDF summary of the project, its searches, notes, files, and storage usage. For organization investigations, owners and admins can open the project audit log and export its entries as JSON or CSV. The project audit log covers recorded project events; the broader [Organization activity](/collaboration/organization-activity) page covers actions across the workspace.
+Converted canvases do not count toward your canvas limit. The original investigation is left unchanged.
 
-## Export an older Personal or Team investigation
+## Old links
 
-1. Switch to **Personal** and open **Investigations**. Existing Solo and legacy Team investigations appear in a preservation list.
-2. Select **Export ZIP** beside each investigation. You do **not** need an organization subscription to export an investigation you can access.
-3. Keep the downloaded ZIP in your own storage. The interface warns that legacy investigations will be removed in the future, without giving a removal date. Confirm that the archive opens and contains what you need before choosing **Delete**; deletion is optional and permanent.
+`/projects` now opens the Canvas page, and a link to an investigation opens its canvas, converting it first if needed.
 
-Each ZIP contains `investigation.json` (project metadata and counts), `notes.md`, `searches/index.json`, individual search JSON files, `files/index.json`, and downloadable attachments. Search exports include complete results when the complete-result service is available. If a result cannot be reconstructed, the stored search is exported instead. If an attachment cannot be downloaded, or a complete search falls back to stored data, the ZIP includes `export-warnings.json` describing the affected item. Review that file and contact [support](https://osint.ly/support) if essential data is missing.
+## Plans
 
-Changing a Personal plan does not restore Investigations. An Organization plan permits **new shared investigations**, but switching plans or workspaces alone does not migrate older projects. Before the transition deadline, a legacy Team owner can [transfer the whole Team to an organization](/collaboration/legacy-team-transition). Older Solo investigations remain export-only.
+Canvas is included in the Standard, Pro, Ultimate and organization plans. On Free, or after moving to a plan without Canvas, your canvases are kept and open read-only. See [Canvas plans and limits](/canvas/overview#plans-and-limits).
 
-For saved searches outside a project, see [Search and tool history](/guides/history). Organization search results can be associated with an eligible organization investigation; legacy Team collaboration remains a separate historical scope.
+For legacy Teams, see [Legacy team transition](/collaboration/legacy-team-transition).

@@ -1,0 +1,82 @@
+---
+title: History, trash and limits
+description: Restore earlier versions, recover deleted canvases, and understand saving, storage and plan limits.
+icon: clock-rotate-left
+---
+
+## Saving
+
+Canvas saves every change automatically. The top bar only shows the save status when something needs your attention:
+
+| Message | What to do |
+|---|---|
+| Not saved, connection lost. Retrying… | Nothing: changes are kept on this device and sent when the connection is back. |
+| Not saved, your plan allows \{n\} entities | Remove entities, or upgrade. |
+| Not saved, canvas storage is full | Empty the trash or delete evidence, or upgrade. |
+| Saving paused for today, changes kept on this device | The daily save limit of your plan is reached. Saving resumes the next day. |
+| Not saved, a change is too large | Something just added is over 8 MB. Remove it. |
+| Not saved, browser storage is full | Free some space in your browser. |
+
+## Undo
+
+**⌘Z** undoes your own last changes in this window, and **⌘⇧Z** redoes them. When there is nothing left to undo, Canvas points you to the version history for earlier saves.
+
+## Version history
+
+Every save is a version. **File → Version History…** lists them by day, with who saved each one and a summary of the change ("+2 entities, −1 link", "Edits and layout").
+
+<Frame>
+  <img src="/images/canvas/version-history.webp" alt="Version history dialog with the current version selected" />
+</Frame>
+
+- Recent saves are all kept. Older ones are kept as hourly, then daily checkpoints, for as long as your plan keeps history: 7 days on Standard, 30 days on Pro, 90 days on Ultimate and organizations.
+- Select a version to see what restoring it would change: what it **Brings back**, what it **Removes** and what it **Changes**, plus links and notes.
+- **Restore this version** adds it as the newest version, so nothing is lost. A message offers **Undo**, and **⌘Z** works too.
+- **Share this version** creates a [share link](/canvas/collaboration-sharing#share-a-read-only-link) to that version.
+
+In an organization, only the creator of the canvas, owners and admins can restore a version.
+
+## Trash
+
+**Move to trash** keeps a canvas in the trash for 30 days, with its versions and evidence. After that it is deleted.
+
+<Frame>
+  <img src="/images/canvas/trash.webp" alt="Trash with two canvases, the date they were moved and the days left before deletion" />
+</Frame>
+
+- Open it with **Trash** on the canvas list.
+- **Deletes in** shows the days left.
+- **Restore** brings a canvas back. Its share links do not come back.
+- **⋯ → Delete forever** deletes it at once, with its versions and evidence files. This cannot be undone.
+
+Canvases in the trash still count toward your storage, not toward your number of canvases. Restoring one needs room for one more canvas in your plan.
+
+## Storage
+
+Storage holds the versions, the evidence files and the canvases in the trash of the workspace. The canvas list shows how much is used.
+
+When storage is full:
+
+- Older history is removed first, starting with canvases in the trash. The current version of a canvas is never removed.
+- New original files are not kept, and captures stay inside the canvas until there is room.
+- **Empty the trash** frees space immediately.
+
+## Over a plan limit
+
+Going over a limit or moving to a smaller plan never deletes a canvas, its current version or its evidence files. Only older version history can go: when storage is full, the next save removes the oldest versions first to make room (see [Storage](#storage)).
+
+- **Too many canvases:** the canvases you changed last, up to your plan's limit, stay editable. The others open **read-only** until you move some to the trash or upgrade.
+- **No Canvas on the plan:** your canvases are kept and open read-only. Editing comes back with a plan that includes Canvas.
+- **Too many entities:** changes that add entities are not saved. Remove some to save again. A search or an import takes what fits, and the rest stays in the search results.
+
+A read-only canvas can still be opened, read, exported and moved to the trash. It shows **Read-only** in the top bar.
+
+| Limit | Standard | Pro | Ultimate | Organizations |
+|---|---:|---:|---:|---:|
+| Canvases | 3 | 25 | 100 | Unlimited |
+| Entities per canvas | 300 | 2,000 | 10,000 | 10,000 |
+| Version history | 7 days | 30 days | 90 days | 90 days |
+| Storage | 2 GB | 20 GB | 100 GB | 25 GB per seat |
+| Size of one canvas | 4 MB | 8 MB | 16 MB | 16 MB |
+| Saves per day | 3,000 | 10,000 | 30,000 | 10,000 per seat |
+| Share links per canvas | None | 10 | 10 | 10 |

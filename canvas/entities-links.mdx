@@ -1,0 +1,172 @@
+---
+title: Entities, links and frames
+description: Add entities, link them with a certainty level, group them in frames and keep a large graph readable.
+icon: circle-nodes
+---
+
+## Entity kinds
+
+| Kind | Group | Example |
+|---|---|---|
+| Pseudonym | Online identifiers | `johndoe` |
+| Email Address | Online identifiers | `john@example.com` |
+| IP Address | Online identifiers | `8.8.8.8` |
+| Domain Name | Online identifiers | `example.com` |
+| Cryptocurrency | Online identifiers | `bc1q…` |
+| URL | Online identifiers | `https://…` |
+| Phone Number | Identity | `+33 6 12 34 56 78` |
+| Name | Identity | `John Doe` |
+| Company | Identity | `Acme Ltd` |
+| Location | Identity | `Paris, France` |
+| Image | Evidence | A picture URL or a dropped file |
+| Date | Evidence | `1 May 2024` |
+| Note | Evidence | A finding or a hypothesis in your own words |
+
+Two more kinds are created by runs only: **accounts** found by searches and modules, and **tool results**.
+
+Values are checked against their kind. When you type a value without choosing a kind, Canvas detects it ("Detected as Email Address · Enter to save").
+
+## Add entities
+
+- **Entities** menu, or press **E**.
+- Double-click an empty spot of the canvas.
+- Right-click an empty spot, then **Detect from value** or a kind.
+- Drag from the handle on the side of an entity to an empty spot: the new entity is linked to it.
+- Command palette: type the value, then **Add "\{value\}"**.
+
+<Frame>
+  <img src="/images/canvas/context-canvas.webp" alt="Right-click menu on the empty canvas with Detect from value, the entity groups, Import an Osintly search, Add a frame here and Comment here" />
+</Frame>
+
+Type or paste the value and press **Enter** to save it, or **Esc** to cancel. To edit an entity later, select it and press **Enter** or **F2**, or right-click it and choose **Edit value**.
+
+### Paste or import a list
+
+Paste plain text on the canvas and each line becomes an entity of the kind Canvas detects. Already present values are skipped ("Already on the canvas").
+
+More than 20 lines, or **File → Import Entities…**, opens the import dialog:
+
+<Frame>
+  <img src="/images/canvas/import-entities.webp" alt="Import entities dialog with pasted values" />
+</Frame>
+
+- Paste values, one per line, or choose a `.txt`, `.csv`, `.tsv`, Maltego `.mtgx` or `.graphml` file (20 MB at most). You can also drop these files on the canvas.
+- For a CSV, pick the columns to import and the kind of each one, or **Detect each value**.
+- The preview tells you how many values are already on the canvas, repeated, or left out because they do not fit their kind.
+- One import adds up to 5,000 new entities. Import the same source again for the next ones.
+
+### Copy between canvases
+
+Select entities and press **⌘C**, then **⌘V** in the same or another canvas. Links between the copied entities come along. Pictures stored on the server stay in their own canvas. Pasted entities get a "Pasted from another canvas" entry in their custody log.
+
+### Drop pictures
+
+Drop JPEG, PNG or WebP pictures of up to 10 MB on the canvas. Each one becomes an Image entity, and the original file is kept as evidence with its metadata. See [Evidence](/canvas/evidence).
+
+## Accounts
+
+Accounts come from searches and modules. An account card shows the service, the profile picture when there is one, and the fields the module returned. Values that are selectors (emails, usernames, names, locations…) can be pulled out as their own entities:
+
+- Right-click a row of the card, then **Add as \{Kind\}**, **Add and run an Osintly search**, **Add and run modules** or **Add and run** a tool.
+- In the side panel, use **Add as \{Kind\}** next to a property.
+
+**Expand to canvas** on an account adds the entities it holds, already linked. **Transforms → Expand Every Account** does it for the whole canvas. When an entity has more than 60 accounts, the rest fold behind **Show \{n\} more**.
+
+An account whose name could belong to someone else carries a **Possible homonym** badge. The side panel explains the match: "Exact match", "Close match", "Confirmed by the service"…, and the homonym risk.
+
+## Links
+
+Drag from the handle of one entity to another to link them. You can also start a link from a value on an account card.
+
+Every link has a **certainty**:
+
+| Certainty | Line | Meaning |
+|---|---|---|
+| **Confirmed** | Solid green | Verified link between the two entities |
+| **Possible** | Dashed amber | Likely link that still needs checking (default) |
+| **Unverified** | Dotted grey | Weak or unchecked lead |
+
+Select a link to change its certainty, give it a label (for example "Recovery email" or "Same avatar", 120 characters at most) or delete it in the side panel.
+
+## Work with entities
+
+Select an entity to show its toolbar:
+
+<Frame>
+  <img src="/images/canvas/node-toolbar.webp" alt="Toolbar above a selected entity with Search, Run modules, Tools, Link entity and Delete" />
+</Frame>
+
+Right-click it for every action:
+
+<Frame>
+  <img src="/images/canvas/context-entity.webp" alt="Entity menu with Run an Osintly search, Run modules, Run a tool, Add linked entity, Focus on this lead, Edit value, Copy value, Duplicate and Delete" />
+</Frame>
+
+- **Focus on this lead** shows only the entity and what it connects to. **Exit focus** brings back the rest.
+- **Bookmarks:** mark an entity in red, orange, green, blue or purple from the side panel to follow a lead. You can filter on bookmarks and export only bookmarked entities in a report.
+- **Notes:** each entity has its own notes field in the side panel.
+- **Select Neighbours** (Edit menu) adds every linked entity to the selection.
+
+### Merge duplicates
+
+- **Transforms → Merge Likely Duplicates** merges entities whose values only differ by case, accents or separators.
+- When the side panel shows "Likely the same as…", select **Merge into this entity**.
+- With several entities selected, use **Merge into one entity** in the side panel, or **Edit → Merge Selected**.
+
+Links, notes and evidence are kept. The custody log records "Merged "\{value\}" into this entity".
+
+### Shared values
+
+A value held by several entities (the same email on two accounts, for example) is a pivot. Pivots show a badge, "Shared by \{n\} entities". **Edit → Select Shared Values** selects all of them.
+
+## Tracked selectors
+
+**View → Tracked Selectors…** highlights a value wherever it appears, in account cards and tool results.
+
+<Frame>
+  <img src="/images/canvas/tracked-selectors.webp" alt="Tracked selectors dialog with the selector nightfox and the 8 entities it was found in" />
+</Frame>
+
+- Type an email, a phone number, a wallet or a nickname and select **Track**.
+- Write `/pattern/` for a regular expression, for example `/0x[a-f0-9]{40}/`.
+- **Found in** lists every match. Select one to jump to it on the graph.
+- **Export CSV** downloads the matches.
+
+## Frames
+
+Frames group part of the investigation under a title.
+
+- Select entities and press **G** (or **Edit → Frame Selection**) to draw a frame around them.
+- With nothing selected, **G** adds an empty frame. You can also right-click the canvas and choose **Add a frame here**.
+- Drag a frame by its title to move it with the entities inside. Double-click the title to rename it, and drag the edges to resize it.
+
+Searches and tools also group their results automatically.
+
+## Layout
+
+**View → Auto Layout** arranges the whole canvas:
+
+| Layout | Result |
+|---|---|
+| **Vertical Tree** / **Horizontal Tree** | Each entity below or to the right of the one it came from |
+| **Organic** | Linked entities pull together, the rest spread out |
+| **Circle** | Each group of linked entities around a circle |
+| **Grid by Type** | Rows of entities, sorted by type |
+
+When you drag an entity, it snaps to the edges and centres of the others. Layouts can be undone with **⌘Z**.
+
+## Filters
+
+Select **Filters** in the top bar to hide or dim part of the graph.
+
+<Frame>
+  <img src="/images/canvas/filters.webp" alt="Filters popover with link certainty, bookmarks, homonyms, types and sources" />
+</Frame>
+
+- **Left out:** hide the filtered entities, or only dim them.
+- **Link certainty:** Any, Possible and above, or Confirmed only.
+- **Bookmarks only:** one or more bookmark colours.
+- **Hide likely homonyms.**
+- **Types** and **Sources:** for example only accounts, or only what one module found.
+
+A bar on the canvas reminds you that filters are on. **Clear** or **View → Clear Filters** removes them.

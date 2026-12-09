@@ -1,0 +1,86 @@
+---
+title: Collaboration and sharing
+description: Edit a canvas live with your organization, comment and mention teammates, share a read-only link and move canvases between workspaces.
+icon: users
+---
+
+## Who can do what
+
+| | Personal canvas | Organization canvas |
+|---|---|---|
+| Open and edit | You only | Every member |
+| Rename, change status, trash, restore a version, share | You | The creator, owners and admins |
+| Move to another workspace | You | Owners and admins |
+| Live cursors and comments | No | Yes |
+
+A personal canvas is visible only to you. An organization canvas is shared with every member of the organization.
+
+## Live editing
+
+In an organization, members who open the same canvas edit it together. Changes appear as they are made, with no need to reload.
+
+- The avatars of the people on the canvas appear in the top bar. Select one to **Go to** where they are, or **Follow** them: your view moves with theirs until you select **Stop**.
+- Each person's cursor and selection show on the graph in their colour.
+- A search someone else starts shows on the entity as "\{name\} is searching".
+
+Your other windows on the same canvas are not shown as collaborators.
+
+## Comments
+
+Organization members can comment:
+
+- **On the whole canvas:** in the side panel with nothing selected.
+- **On an entity:** select it, then use the **Comments** section of the side panel.
+- **On a point of the graph:** right-click an empty spot, then **Comment here**. A pin marks the spot at any zoom.
+
+<Frame>
+  <img src="/images/canvas/panel-canvas.webp" alt="Side panel with nothing selected, showing the canvas notes and the canvas comments" />
+</Frame>
+
+- Type **@** to mention a teammate. Newly mentioned members get a notification.
+- **Enter** sends, **Shift+Enter** adds a line. A comment holds up to 4,000 characters.
+- **Reply** to answer in the thread, **Show on the canvas** to jump to the entity or pin.
+- **Resolve thread** closes a discussion. Resolved pins disappear from the graph. **Reopen thread** brings it back.
+- Authors can **Edit** their comments, which then show ", edited". Authors, owners and admins can delete them.
+
+The **Comments** button in the top bar lists every thread: on the canvas, on entities, and on entities that were removed since.
+
+## Share a read-only link
+
+On Pro, Ultimate and organization plans, a share link lets anyone look through one version of a canvas, without an account and without changing it. Later edits stay private.
+
+<Frame>
+  <img src="/images/canvas/share.webp" alt="Share this canvas dialog with the latest version, expiry options and Create link" />
+</Frame>
+
+1. Select **Share**, **File → Share Link…**, or **Share this version** in the version history.
+2. Choose how long the link works: **7 days**, **30 days** or **No expiry**.
+3. Select **Create link**. The link is copied to your clipboard.
+
+**Active links** lists the links of the canvas, with their version, entity count, creator and expiry. **Copy link** copies one again, **Revoke** turns it off at once. A canvas can have 10 active links.
+
+Moving a canvas to the trash or to another workspace stops its links.
+
+### What the viewer sees
+
+<Frame>
+  <img src="/images/canvas/shared-view.webp" alt="Shared canvas opened read-only, with the version and share date in the top bar" />
+</Frame>
+
+The viewer sees the shared version in the views of the canvas, with **Show details** for the side panel. Tool results saved with the version are shown. They cannot edit, search, run modules or comment. Shared pages are not indexed by search engines.
+
+When the link is revoked or expired, the page reads **This link does not work any more**.
+
+## Move a canvas to another workspace
+
+**Move to…** in the File menu or the canvas list moves a canvas between your Personal workspace and an organization, or between organizations.
+
+<Frame>
+  <img src="/images/canvas/move.webp" alt="Move to another workspace dialog with Personal workspace selected" />
+</Frame>
+
+- Entities, notes, files and comments go with it.
+- Its share links stop working.
+- Only the version history the new plan keeps comes along.
+- The destination must have room: its plan must include Canvas and allow one more canvas, its entity count and its files.
+- Only owners and admins can move an organization's canvases out of it.

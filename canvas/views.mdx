@@ -1,0 +1,92 @@
+---
+title: Views and notes
+description: Read the same investigation as a graph, a table, a timeline, a map or a hypotheses matrix, and keep notes on the whole case.
+icon: table-columns
+---
+
+Switch views with the view switcher in the top bar, the **View** menu, or the keys **1** to **5**. Every view reads the same entities, so a change in one shows in all of them. The selection is shared too: select rows in the table, go back to the graph, and they are still selected.
+
+## Graph (1)
+
+The default view, described in [Entities, links and frames](/canvas/entities-links).
+
+## Table (2)
+
+Every entity in a sortable table.
+
+<Frame>
+  <img src="/images/canvas/view-table.webp" alt="Table view listing every entity with its type, links, shared values, bridge score and date added" />
+</Frame>
+
+| Column | Meaning |
+|---|---|
+| **Entity** | The value and where it came from |
+| **Type** | The entity kind |
+| **Links** | How many links it has |
+| **Shared** | How many entities share one of its values |
+| **Bridge** | How much it connects separate leads, out of 100 |
+| **Added** | When it was added |
+
+- Filter by type, source, link certainty ("Confirmed", "Possible", "Unverified", "No incoming link") and signal ("Shared values", "Bridges between leads", "Marked", "With notes", "With evidence").
+- **Select \{n\}** selects the rows shown, to run a search, add them to the hypotheses or delete them.
+- **Export CSV** downloads `{title}.entities.csv`.
+
+## Timeline (3)
+
+The dates found on the canvas, such as when an account was created or last active, and your Date entities.
+
+<Frame>
+  <img src="/images/canvas/view-timeline.webp" alt="Timeline view with a monthly histogram and events grouped by year" />
+</Frame>
+
+- The histogram at the top counts events per month. Click a month to show only its events.
+- Click an event to select its entity. Double-click it to jump to the entity on the graph.
+
+## Map (4)
+
+Location entities and the locations shown on account cards, placed on a map.
+
+<Frame>
+  <img src="/images/canvas/view-map.webp" alt="Map view with pins in France" />
+</Frame>
+
+- **Pins** shows each place, **Density** shows where places cluster.
+- **Route** draws the places in the order of their dates. It needs at least two dated places.
+- Places are found with the same geocoder as the Search page, one at a time.
+
+## Hypotheses (5)
+
+A matrix to weigh competing explanations against the evidence, following the Analysis of Competing Hypotheses method.
+
+<Frame>
+  <img src="/images/canvas/view-hypotheses.webp" alt="Competing hypotheses matrix with three pieces of evidence rated against two hypotheses" />
+</Frame>
+
+<Steps>
+  <Step title="Add hypotheses">
+    Select **Add hypothesis** for each explanation you consider: same person, homonym, shared account… Type in the title field to rename it.
+  </Step>
+  <Step title="Add evidence">
+    Select entities on the graph or in the table, then **Add selection as evidence**.
+  </Step>
+  <Step title="Set reliability">
+    Give each piece of evidence a reliability: **High** (weight 2), **Medium** (weight 1, the default) or **Low** (weight 0.5).
+  </Step>
+  <Step title="Rate each cell">
+    Click a cell to cycle between **—** (not relevant), **Consistent** and **Inconsistent**.
+  </Step>
+</Steps>
+
+The last row, **Weighted evidence against**, adds up the weights of the Inconsistent ratings for each hypothesis. The hypothesis with the least evidence against it is marked **likeliest**, once there are at least two hypotheses and their scores differ.
+
+A row rated the same for every hypothesis is dimmed: it does not help tell them apart. The matrix is saved with the canvas and can be included in PDF and Word reports.
+
+## Notes
+
+**View → Notes…** opens the notes of the whole investigation: leads, open questions, sources. They are written in Markdown, with a **Write** and a **Preview** tab, up to 50,000 characters.
+
+<Frame>
+  <img src="/images/canvas/notes.webp" alt="Notes dialog with a Markdown summary and open questions" />
+</Frame>
+
+With nothing selected, the side panel shows a preview of the notes. Notes are saved with the canvas, everyone who can open it can read them, and they can open your report as its first section.

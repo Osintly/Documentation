@@ -1,0 +1,100 @@
+---
+title: Evidence and custody
+description: The side panel, the custody log of every entity, captures, original files with their metadata, SHA-256 checks and face comparison.
+icon: shield-check
+---
+
+## The side panel
+
+Press **P** or select the panel button in the top right to show the side panel. What it shows depends on the selection.
+
+<Frame>
+  <img src="/images/canvas/side-panel.webp" alt="Side panel for a GitHub account with its properties, match, links and notes" />
+</Frame>
+
+| Selection | Side panel |
+|---|---|
+| Nothing | The canvas notes and, in an organization, the comments |
+| One entity | Its details, from top to bottom: properties, match, image analysis, links, notes, comments, evidence and history |
+| One link | Its label, its certainty and **Delete link** |
+| Several entities | The count, **Merge into one entity** and **Delete selection** |
+
+For one entity, the header shows its kind and source ("from GitHub, 2 hours ago" or "added by hand") and the bookmark colours. The buttons under the value run a search, modules or tools on it, and **More actions** links it to another entity or imports the accounts of its last search.
+
+## Custody log
+
+The **History** section is the custody log of the entity: where it came from and everything that happened to it, newest first. Up to 200 events are kept per entity.
+
+<Frame>
+  <img src="/images/canvas/side-panel-bottom.webp" alt="Bottom of the side panel with links, notes, comments, evidence and history" />
+</Frame>
+
+It records, for example:
+
+- How the entity arrived: "Added by hand", "Found by the \{service\} module", "Found by an Osintly search (\{service\})", "Extracted from \{service\}", "Pasted from another canvas", or "Added from" a connected app.
+- Edits: "Value changed from "a" to "b"", "Type changed from x to y", title and note changes. Note edits made within 10 minutes count as one.
+- "Osintly search launched", merges, captures and saved files, with their SHA-256 fingerprint.
+
+The custody log can be included in PDF, Word and Markdown reports.
+
+## Capture an entity
+
+**Capture** in the **Evidence** section freezes what the entity holds now, as canonical JSON with a SHA-256 fingerprint, with a picture of the entity as drawn on the canvas. Later edits never change a capture.
+
+Each capture shows its date. Hover it to see the fingerprint. You can download it, and download the original file when there is one.
+
+## Original files
+
+Pictures and documents keep their original file as evidence:
+
+- **Dropped pictures:** JPEG, PNG or WebP, up to 10 MB.
+- **Image metadata:** saving the metadata of a picture also keeps its file.
+- **Converted investigations:** their files, up to 10 MB each.
+
+Files you add yourself can be PNG, JPEG, WebP or PDF, up to 10 MB each. Converted investigations also keep their text, JSON, Word (.docx), MP4 and WebM files. The type is read from the file content, not from its name.
+
+When the storage of the workspace is full, new original files are not kept. See [Storage](/canvas/history-trash-limits#storage).
+
+The original is stored byte for byte. EXIF, GPS, XMP, ICC and Content Credentials (C2PA) metadata stay intact. Files are compressed only when it loses nothing.
+
+### SHA-256 checks
+
+Every original file and capture has a SHA-256 fingerprint. The side panel computes it again each time it shows the file. If the stored file no longer matches, the row turns red and reads **altered since capture**.
+
+## Image metadata
+
+Right-click an Image entity and choose **Extract metadata**, or use **Read metadata** on the entity.
+
+<Frame>
+  <img src="/images/canvas/image-metadata.webp" alt="Image metadata dialog showing format, size, SHA-256, camera, dates, lens and GPS of photo.jpg" />
+</Frame>
+
+The dialog reads the file itself. The pixels are not analysed. It shows the format, size, SHA-256 and dimensions, the camera, dates and lens, the GPS position and any Content Credentials. Tick values to add them as entities linked to the picture with a Confirmed link, then **Save and add \{n\} entities**. Saving also keeps the original file, unless the storage of the workspace is full (see [Storage](/canvas/history-trash-limits#storage)).
+
+If a site does not let the browser read the picture, download it and use **Open a file…**. When there is "No camera, date or place in this file", its metadata was likely removed when it was shared.
+
+The **Image analysis** section of the side panel shows the same reading:
+
+<Frame>
+  <img src="/images/canvas/image-panel.webp" alt="Side panel of an Image entity with its file properties, camera, dates, GPS and Content Credentials" />
+</Frame>
+
+- Click **GPS** to add the position as a Location entity.
+- **Content Credentials** shows whether the signature checks out, who signed it, when, with which tool, and the recorded actions. Use the verify link to check it on contentcredentials.org.
+- **AI markers** shows whether the metadata declares the picture as AI generated.
+
+<Frame>
+  <img src="/images/canvas/image-panel-bottom.webp" alt="Evidence section with the original file photo.jpg and its history" />
+</Frame>
+
+## Face comparison
+
+In the side panel of an Image entity, **Compare faces with…** compares it with another picture on the canvas or a file on your computer.
+
+- The comparison runs in your browser. The pictures are not sent anywhere for it.
+- The result gives the number of faces in each picture and a score out of 100: "Likely the same person", "Possibly the same person" or "Likely different people".
+- **Link the two pictures** adds a link labelled "Face match \{score\}/100", Possible when the verdict says the same person, Unverified otherwise.
+
+<Warning>
+A face score is not an identification. Confirm it with other evidence.
+</Warning>
