@@ -15,7 +15,7 @@ Bring the accounts of a search you already ran:
 3. Tick the accounts to bring. The first 30 are ticked for you; filter by service, username or email.
 4. Select **Add to canvas**.
 
-The searched value becomes an entity and the accounts you pick are linked to it. Its account checks come along in one **Registered Accounts** block. Importing a search does not use credits.
+The searched value becomes an entity and the accounts you pick are linked to it. When the search has account checks (email searches do), they come along in one **Registered Accounts** block. Importing a search does not use credits.
 
 ### From a result page or your history
 
@@ -33,9 +33,9 @@ This is the full search of the Search page. Accounts appear on the canvas as the
 
 Drag the frame by its title to move it with every account inside. Drag one of its edges to make it wider or narrower: the accounts reflow in as many columns as fit, and the accounts found later keep that number of columns.
 
-For an email or phone number, the account checks come too, grouped in one **Registered Accounts** block under the searched entity. It looks like the registered accounts on the search results page: how many sites have an account out of all those checked, a search field with a filter for All, Found or Not found sites, and every site listed by category (Education & Learning, Shopping, Gaming and so on), registered ones first, each with its logo, domain and status. Sites that limited the check are left out.
+For an email, the account checks come too, grouped in one **Registered Accounts** block under the searched entity. It looks like the registered accounts on the search results page: how many sites have an account out of all those checked, a search field with a filter for All, Found or Not found sites, and every site listed by category (Education & Learning, Shopping, Gaming and so on), registered ones first, each with its logo, domain and status. Sites that limited the check are left out.
 
-The block keeps the graph clean. To work on a site, take it out onto the canvas: hover its status and click **Add to canvas**, click **+ Add** next to a category to take out every registered site in it, or click **Add all found** (while searching or filtering, it adds only the registered sites shown). Each site taken out appears as the same small box as on the search page, green when the value is registered there and grey when it is not, linked to the block, which marks it **On canvas**. Its category is kept in its properties. Running the search again updates the same block.
+The block keeps the graph clean. To work on a site, take it out onto the canvas: hover its status and click **Add to canvas**, click **+ Add** next to a category to take out every registered site in it, or click **Add all found** (while searching or filtering, it adds only the registered sites shown). Each site taken out appears as the same small box as on the search page, green when the value is registered there and grey when it is not, linked to the block, which marks it **On canvas**. Its category is kept in its properties. Running the search again updates the same block. Sites taken out count toward the entity limit of your plan (see [Over a plan limit](/canvas/history-trash-limits#over-a-plan-limit)).
 
 - **Cost:** 1 credit per search. The dialog shows how many credits you have left, and how many searches will start if you do not have enough for all of them.
 - **What can be searched:** Pseudonym, Email Address, IP Address, Domain Name and Cryptocurrency. Phone numbers run through modules only. The dialog lists the entities it skips and why.
@@ -73,7 +73,8 @@ Osintly tools work on the selected entities. Use **Tools** in the top bar, **Tra
 - **All gaming tools** runs every gaming tool that fits the selection.
 - Each block of the tool result (for example "Network location", "DNS records" or "SSL certificates") is drawn on the canvas, linked to the entity. **Open in Tools** opens the full result page.
 - Tool results are saved with the canvas, so it opens without asking the tool again, and a shared version shows them too.
-- Each lookup counts toward your plan's tool limit, then uses 1 credit once the limit is reached. Canvas asks before starting more than 4 lookups at once.
+- Each lookup counts toward your plan's tool limit. Past a five-minute, hourly or daily limit, a lookup can use 1 credit instead, only after you confirm **Use 1 credit**. A credit never skips a cooldown or a concurrency limit. See [Usage limits](/tools-reference/usage-limits#continue-with-one-credit).
+- Canvas asks before starting more than 4 lookups at once. This is separate from the credit confirmation.
 
 ## Security checks
 

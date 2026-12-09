@@ -51,7 +51,9 @@ Pictures and documents keep their original file as evidence:
 - **Image metadata:** saving the metadata of a picture also keeps its file.
 - **Converted investigations:** their files, up to 10 MB each.
 
-Allowed files are PNG, JPEG, WebP and PDF, up to 10 MB each. The type is read from the file content, not from its name.
+Files you add yourself can be PNG, JPEG, WebP or PDF, up to 10 MB each. Converted investigations also keep their text, JSON, Word (.docx), MP4 and WebM files. The type is read from the file content, not from its name.
+
+When the storage of the workspace is full, new original files are not kept. See [Storage](/canvas/history-trash-limits#storage).
 
 The original is stored byte for byte. EXIF, GPS, XMP, ICC and Content Credentials (C2PA) metadata stay intact. Files are compressed only when it loses nothing.
 
@@ -67,7 +69,7 @@ Right-click an Image entity and choose **Extract metadata**, or use **Read metad
   <img src="/images/canvas/image-metadata.webp" alt="Image metadata dialog showing format, size, SHA-256, camera, dates, lens and GPS of photo.jpg" />
 </Frame>
 
-The dialog reads the file itself. The pixels are not analysed. It shows the format, size, SHA-256 and dimensions, the camera, dates and lens, the GPS position and any Content Credentials. Tick values to add them as entities linked to the picture with a Confirmed link, then **Save and add \{n\} entities**. Saving also keeps the original file.
+The dialog reads the file itself. The pixels are not analysed. It shows the format, size, SHA-256 and dimensions, the camera, dates and lens, the GPS position and any Content Credentials. Tick values to add them as entities linked to the picture with a Confirmed link, then **Save and add \{n\} entities**. Saving also keeps the original file, unless the storage of the workspace is full (see [Storage](/canvas/history-trash-limits#storage)).
 
 If a site does not let the browser read the picture, download it and use **Open a file…**. When there is "No camera, date or place in this file", its metadata was likely removed when it was shared.
 
