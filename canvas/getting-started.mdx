@@ -1,0 +1,150 @@
+---
+title: Getting started with Canvas
+description: Create a canvas, find your way around the editor and learn the keyboard shortcuts.
+icon: play
+---
+
+## Your canvases
+
+The **Canvas** page lists the canvases of the current workspace. Switch between your Personal workspace and an organization from the workspace menu at the bottom of the sidebar.
+
+<Frame>
+  <img src="/images/canvas/list.webp" alt="Canvas list with three canvases, their status, entity and link counts" />
+</Frame>
+
+- **New canvas** creates a canvas and opens it at once.
+- **Import** opens a `.canvas.json` file saved with **Export as JSON** and creates a new canvas from it (64 MB at most).
+- **Trash** opens the canvases you deleted in the last 30 days.
+- The search box matches titles and summaries. The status filter shows Active, Completed or Archived canvases.
+- The line next to the buttons shows how many canvases your plan allows and how much storage they use.
+
+Each row has a **⋯** menu:
+
+<Frame>
+  <img src="/images/canvas/list-menu.webp" alt="Row menu with Open canvas, Edit details, Duplicate, Export as JSON, Move to, Status and Move to trash" />
+</Frame>
+
+| Action | What it does |
+|---|---|
+| **Open canvas** | Opens the editor. |
+| **Edit details** | Changes the name and the summary. |
+| **Duplicate** | Makes a copy in the same workspace. |
+| **Export as JSON** | Downloads `{name}.canvas.json`. |
+| **Move to…** | Moves the canvas to another workspace. See [Move a canvas](/canvas/collaboration-sharing#move-a-canvas-to-another-workspace). |
+| **Status** | Active, Completed or Archived. |
+| **Move to trash** | Moves it to the trash for 30 days. |
+
+Tick several rows to change their status, export them in one JSON file or move them to the trash together.
+
+<Note>
+In an organization, only the person who created a canvas and the organization owners and admins can rename, archive, move or delete it. Every member can open and edit it.
+</Note>
+
+## Create a canvas
+
+1. Select **New canvas**. The canvas opens right away, titled with today's date.
+2. Rename it by clicking the title in the top bar.
+3. Start from the prompt in the middle: **Import a search** or **Add an entity**.
+
+Double-click anywhere on an empty canvas to add an entity at that spot.
+
+## The editor
+
+The top bar holds the menus on the left and the main actions on the right.
+
+<Frame>
+  <img src="/images/canvas/selected-node.webp" alt="Canvas editor with the GitHub account selected" />
+</Frame>
+
+On the right, from left to right:
+
+- Live avatars and the **Comments** button (organizations only).
+- The activity line, for example "2 searches · 1 tool running".
+- The save status, shown only when something needs your attention (for example "Not saved, connection lost. Retrying…").
+- **Filters**, the view switcher and **Share**.
+- The search button (⌘K) and **Search**, **Run modules** and **Tools** for the selection.
+- The side panel toggle.
+
+Changes save automatically. There is no save button.
+
+### Menus
+
+<Tabs>
+  <Tab title="File">
+    <Frame>
+      <img src="/images/canvas/menu-file.webp" alt="File menu" />
+    </Frame>
+    New Canvas, Import a Search, Import Entities, Export as JSON, Export Report, Share Link, Move to, Version History, the canvas status and All Canvases.
+  </Tab>
+  <Tab title="Edit">
+    <Frame>
+      <img src="/images/canvas/menu-edit.webp" alt="Edit menu" />
+    </Frame>
+    Undo, Redo, Duplicate, Frame Selection, Select All, Select Neighbours, Select Shared Values, Merge Selected and Delete Selection.
+  </Tab>
+  <Tab title="View">
+    <Frame>
+      <img src="/images/canvas/menu-view.webp" alt="View menu" />
+    </Frame>
+    The five views, Focus on Selection, Tracked Selectors, Notes, Clear Filters, zoom, the auto layouts, and the dot grid, minimap and side panel toggles.
+  </Tab>
+  <Tab title="Entities">
+    <Frame>
+      <img src="/images/canvas/menu-entities.webp" alt="Entities menu" />
+    </Frame>
+    Add an entity of any kind, grouped under Online identifiers, Identity and Evidence. With an entity selected, the new one is linked to it.
+  </Tab>
+  <Tab title="Transforms">
+    <Frame>
+      <img src="/images/canvas/menu-transforms.webp" alt="Transforms menu" />
+    </Frame>
+    Osintly Search on Selection, Run Modules, Expand Selected Accounts, Expand Every Account, Merge Likely Duplicates, the Osintly tools and Browse Commands.
+  </Tab>
+</Tabs>
+
+On a narrow window, the menus fold into a single **Menu** button.
+
+### Command palette
+
+Press **⌘K** (Ctrl+K on Windows and Linux) or select the search button to open the command palette. Type to find an action, a view, a tool or an entity on the canvas. Type a value that is not on the canvas yet to add it with **Add "\{value\}"**.
+
+<Frame>
+  <img src="/images/canvas/palette.webp" alt="Command palette listing Investigate, Selection and Add an entity actions" />
+</Frame>
+
+### Keyboard shortcuts
+
+On Windows and Linux, use Ctrl instead of ⌘.
+
+| Key | Action |
+|---|---|
+| **1** to **5** | Graph, Table, Timeline, Map, Hypotheses |
+| **E** | Add an entity (linked to the selection, if any) |
+| **Enter** or **F2** | Edit the selected entity |
+| **R** | Run an Osintly search on the selection |
+| **S** | Run modules on the selection |
+| **I** | Import a search |
+| **G** | Frame the selection, or add a frame |
+| **F** | Fit the canvas to the screen |
+| **M** | Show or hide the minimap |
+| **P** | Show or hide the side panel |
+| **Delete** or **⌫** | Delete the selection |
+| **⌘Z** / **⌘⇧Z** or **⌘Y** | Undo / Redo |
+| **⌘D** | Duplicate |
+| **⌘A** | Select all |
+| **⌘C** / **⌘X** / **⌘V** | Copy, cut, paste |
+| **⌘K** | Command palette |
+| **Shift** + drag | Lasso selection |
+
+### Navigate the graph
+
+- Drag the background to move around, and scroll or pinch to zoom.
+- The zoom controls in the bottom left show the zoom level. Select it to go back to 100%, or use **Fit view**.
+- The minimap in the bottom right shows the whole canvas. Click or drag in it to move the view.
+- When you zoom out a lot, entities are drawn as simple tiles so large canvases stay fast.
+
+## Canvases opened in several tabs
+
+A canvas stays in sync between the tabs of the same browser. A copy is kept in the browser so canvases open instantly and unsaved edits survive a closed tab. This copy is removed when you sign out.
+
+If you move a canvas to the trash from another window, the open tab shows **This canvas is in the trash**, with **Restore canvas** to keep working.

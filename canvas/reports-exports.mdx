@@ -1,0 +1,65 @@
+---
+title: Reports and exports
+description: Export an investigation report as PDF, Word or Markdown, save a canvas as JSON and export tables as CSV.
+icon: file-export
+---
+
+## Export a report
+
+**File → Export Report…** builds a report from the canvas. The canvas itself does not change.
+
+<Frame>
+  <img src="/images/canvas/report.webp" alt="Export a report dialog with PDF, Word and Markdown formats, the entities to include, sections and a summary" />
+</Frame>
+
+<Steps>
+  <Step title="Choose a format">
+    **PDF** to print and share, **Word** to edit and restyle, **Markdown** as plain text. PDF and Word need Pro, Ultimate or an organization. Markdown works on every plan with Canvas.
+  </Step>
+  <Step title="Choose the entities">
+    **Whole canvas**, only **Bookmarked** entities, or the current **Selection**.
+  </Step>
+  <Step title="Choose the sections">
+    Tick the sections to include. Each one shows how many items it holds.
+  </Step>
+  <Step title="Write a summary">
+    The summary opens the report (4,000 characters at most). It starts from the canvas summary.
+  </Step>
+</Steps>
+
+| Section | PDF and Word | Markdown |
+|---|:---:|:---:|
+| Canvas notes | ✓ | ✓ |
+| Starting points | ✓ | ✓ |
+| Accounts | ✓ | ✓ |
+| Shared values | ✓ | |
+| Competing hypotheses | ✓ | |
+| Timeline | ✓ | |
+| Tool results | ✓ | ✓ |
+| Links | | ✓ |
+| Tracked selectors | ✓ | |
+| Evidence | ✓ | ✓ |
+| Custody log | ✓ | ✓ |
+
+- **PDF** opens a print-ready A4 page in a new tab. Select **Save as PDF**. It opens with summary tiles (entities, accounts, links, shared values, likely homonyms) and evidence is listed with its SHA-256 fingerprint.
+- **Word** downloads `{title}.report.docx`.
+- **Markdown** downloads `{title}.report.md`.
+
+## Export as JSON
+
+**File → Export as JSON** downloads the whole canvas as `{title}.canvas.json`: entities, links, frames, notes, hypotheses, tracked selectors and tool results. From the canvas list, you can also export one canvas from its **⋯** menu, or several ticked canvases in one file.
+
+To open it again, select **Import** on the canvas list. It creates a new canvas.
+
+<Note>
+Files stored on the server (dropped pictures and original files) are not part of a JSON export. After an import, Canvas tells you how many entities came back without their files. Comments are not exported either.
+</Note>
+
+## Export tables
+
+- **Table view → Export CSV** downloads every entity shown, as `{title}.entities.csv`.
+- **Tracked Selectors → Export CSV** downloads every match, as `{title}.selectors.csv`.
+
+## Share instead of exporting
+
+On Pro, Ultimate and organization plans, a [share link](/canvas/collaboration-sharing#share-a-read-only-link) lets someone look through one version of the canvas in their browser, without an account.

@@ -1,0 +1,34 @@
+---
+title: Canvas privacy and security
+description: How Canvas stores, encrypts and shares the content of your investigations.
+icon: lock
+---
+
+## Where the content is stored
+
+The content of a canvas (entities, links, notes, evidence files and versions) is stored on Cloudflare infrastructure in the EU jurisdiction.
+
+The Osintly database only holds what the app needs to list and manage canvases: the title, the status, entity, link and size counts, the list of versions and evidence files (fingerprint, type and size), access rights, encrypted comments and the audit log. Entity values are never written to it.
+
+## Encryption
+
+- Each canvas has its own encryption key (AES-256-GCM). That key is itself encrypted with a master key kept as a Cloudflare secret.
+- Versions, evidence files, shared versions and comment text are encrypted before they are written, and each piece is bound to its canvas.
+- Canvas is not end-to-end encrypted: Osintly decrypts a canvas to send it to the people allowed to open it.
+
+## Who can see a canvas
+
+- A **personal canvas** is visible only to you.
+- An **organization canvas** is visible to the members of the organization.
+- A **share link** shows one version, read-only, to anyone who has the link, until it expires or is revoked. Share pages are not indexed by search engines and do not send your address to other sites.
+
+## Activity and retention
+
+- Who is on a canvas (live presence) is never stored.
+- In an organization, the [activity log](/collaboration/organization-activity) records when canvases are created, moved to the trash, restored, deleted, exported and shared. It never records their content.
+- Deleted canvases stay in the trash for 30 days, then they are deleted with their versions and evidence.
+- Deleting your account deletes your personal canvases. The data export in your settings includes them.
+
+## In your browser
+
+A copy of the canvases you open is kept in your browser, so they open instantly and unsaved changes survive a closed tab. It is removed when you sign out.

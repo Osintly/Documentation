@@ -1,0 +1,83 @@
+---
+title: Searches, modules and tools
+description: Import past searches and run Osintly searches, modules and tools from the entities on a canvas.
+icon: magnifying-glass
+---
+
+Everything you run from a canvas is the same search, module or tool you would run from the Search or Tools page, with the same credits and quotas. The difference is where the results go: they land on the canvas, linked to the entity you ran them on.
+
+## Import a search
+
+Bring the accounts of a search you already ran:
+
+1. Press **I**, or choose **File → Import a Search…** (also in the right-click menu and the empty-canvas prompt).
+2. Pick a search. Recent searches are grouped by Today, Yesterday, This week and Earlier.
+3. Tick the accounts to bring. The first 30 are ticked for you; filter by service, username or email.
+4. Select **Add to canvas**.
+
+The searched value becomes an entity and the accounts are linked to it. Importing a search does not use credits.
+
+### From a result page or your history
+
+On a search result page or in [History](/guides/history), select **Add to canvas**, then pick a canvas or create a new one. The search goes on the canvas as an entity, and you expand its accounts from there with **Import accounts from its search** in the side panel.
+
+## Run an Osintly search
+
+Select one or more entities and press **R**, or select **Search** in the top bar.
+
+<Frame>
+  <img src="/images/canvas/run-search.webp" alt="Run an Osintly search dialog for the pseudonym nightfox_92, using 1 credit per search" />
+</Frame>
+
+This is the full search of the Search page. Accounts appear on the canvas as the modules answer, linked to the entity, and grouped in a frame. The entity shows its progress: "Searching · 12 found", then "Search done · 40 added · 15 more in results".
+
+- **Cost:** 1 credit per search. The dialog shows how many credits you have left, and how many searches will start if you do not have enough for all of them.
+- **What can be searched:** Pseudonym, Email Address, IP Address, Domain Name and Cryptocurrency. Phone numbers run through modules only. The dialog lists the entities it skips and why.
+- **Plan limit:** when the canvas cannot hold every account found, it takes what fits and the rest stays in the search results.
+
+## Run modules
+
+To run only some modules, select one entity and press **S**, or select **Run modules**.
+
+<Frame>
+  <img src="/images/canvas/run-modules.webp" alt="Run modules dialog listing the modules that accept a pseudonym" />
+</Frame>
+
+1. Search the modules that accept this kind of entity and tick up to 8.
+2. Select **Run \{n\} modules**. Accounts appear in the dialog as the modules answer.
+3. Select **Add \{n\} accounts** to put them on the canvas.
+
+Modules count toward your plan's module quota.
+
+## Run tools
+
+Osintly tools work on the selected entities. Use **Tools** in the top bar, **Transforms → Osintly Tools**, or right-click an entity and choose **Run a tool**.
+
+<Frame>
+  <img src="/images/canvas/context-tools.webp" alt="Run a tool submenu with All gaming tools, Steam, Xbox, PlayStation Network, Roblox, Social Club, Ubisoft, Epic Games and Reddit" />
+</Frame>
+
+| Tool | Runs on |
+|---|---|
+| IP Intelligence | IP Address |
+| Domain Intelligence | Domain Name, or the host of a URL |
+| Steam, Xbox, PlayStation Network, Roblox, Social Club, Ubisoft, Epic Games | Pseudonym, or an account on that service |
+| Reddit | Pseudonym, or a Reddit account |
+
+- **All gaming tools** runs every gaming tool that fits the selection.
+- Each block of the tool result (for example "Network location", "DNS records" or "SSL certificates") is drawn on the canvas, linked to the entity. **Open in Tools** opens the full result page.
+- Tool results are saved with the canvas, so it opens without asking the tool again, and a shared version shows them too.
+- Each lookup counts toward your plan's tool limit, then uses 1 credit once the limit is reached. Canvas asks before starting more than 4 lookups at once.
+
+## Security checks
+
+Searches and modules may ask for a quick Cloudflare check before they start. It only appears when Cloudflare needs you to interact. If it does not load, reload the page.
+
+## What runs where
+
+| Action | Uses | Result on the canvas |
+|---|---|---|
+| Import a search | Nothing | Value and chosen accounts |
+| Osintly search | 1 credit per entity | Accounts, linked as modules answer |
+| Run modules | Module quota | Accounts you choose to add |
+| Run a tool | Tool limit, then 1 credit | Tool result blocks |

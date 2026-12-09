@@ -45,6 +45,21 @@
             ]
           },
           {
+            "group": "Canvas",
+            "pages": [
+              "canvas/overview",
+              "canvas/getting-started",
+              "canvas/entities-links",
+              "canvas/searches-modules-tools",
+              "canvas/views",
+              "canvas/evidence",
+              "canvas/reports-exports",
+              "canvas/collaboration-sharing",
+              "canvas/history-trash-limits",
+              "canvas/privacy-security"
+            ]
+          },
+          {
             "group": "ChatGPT, Claude & Codex",
             "pages": [
               "assistants/overview",

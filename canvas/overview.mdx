@@ -1,0 +1,83 @@
+---
+title: Canvas overview
+description: Map an investigation as a graph, run Osintly from any entity, and keep the evidence behind every link.
+icon: diagram-project
+---
+
+**Canvas** is the Osintly workspace for investigations. You lay out what you found as a graph: usernames, emails, accounts, pictures and notes become entities, and links show how they connect. You can run searches, modules and tools from the canvas, and the results land next to what you already have.
+
+<Frame>
+  <img src="/images/canvas/graph.webp" alt="A canvas with a pseudonym linked to GitHub, Reddit, Steam and Twitch accounts, an email linked to Spotify and Duolingo, and a frame named Gaming" />
+</Frame>
+
+Open it from **Canvas** in the sidebar, or go to [osint.ly/canvas](https://osint.ly/canvas).
+
+## What you can do
+
+<CardGroup cols={2}>
+  <Card title="Build the graph" icon="circle-nodes" href="/canvas/entities-links">
+    Add entities by hand, paste lists, drop pictures, link them with a certainty level and group them in frames.
+  </Card>
+  <Card title="Search from the canvas" icon="magnifying-glass" href="/canvas/searches-modules-tools">
+    Import a past search, run a full Osintly search, specific modules or tools on the selected entities.
+  </Card>
+  <Card title="Five views" icon="table-columns" href="/canvas/views">
+    Graph, Table, Timeline, Map and Hypotheses, all on the same data.
+  </Card>
+  <Card title="Evidence and custody" icon="shield-check" href="/canvas/evidence">
+    Every entity keeps a custody log. Original files keep their metadata and a SHA-256 fingerprint.
+  </Card>
+  <Card title="Reports and exports" icon="file-export" href="/canvas/reports-exports">
+    Export a PDF, Word or Markdown report, or the whole canvas as JSON.
+  </Card>
+  <Card title="Work as a team" icon="users" href="/canvas/collaboration-sharing">
+    Live editing and comments in organizations, read-only share links on Pro and above.
+  </Card>
+</CardGroup>
+
+## Plans and limits
+
+Canvas is included in the Standard, Pro, Ultimate and organization plans. It is not available on Free.
+
+| | Standard | Pro | Ultimate | Organizations |
+|---|---:|---:|---:|---:|
+| Canvases (outside the trash) | 3 | 25 | 100 | Unlimited |
+| Entities per canvas | 300 | 2,000 | 10,000 | 10,000 |
+| Version history | 7 days | 30 days | 90 days | 90 days |
+| Canvas storage | 2 GB | 20 GB | 100 GB | 25 GB per seat |
+| PDF and Word reports | No | Yes | Yes | Yes |
+| Read-only share links | No | Yes | Yes | Yes |
+| Live collaboration and comments | No | No | No | Yes |
+
+Markdown reports and JSON exports work on every plan that includes Canvas. Storage covers versions, evidence files and canvases in the trash.
+
+Searches, modules and tools started from a canvas use credits and quotas exactly as they do on the Search and Tools pages. See [Credits explained](/guides/credits-explained).
+
+If you move to a smaller plan, nothing is deleted. See [what happens over a limit](/canvas/history-trash-limits#over-a-plan-limit).
+
+## Canvas replaces Investigations
+
+Investigations are now canvases. The first time you open the Canvas page, Osintly converts the investigations of your workspace, a few at a time, and shows **"\{n\} investigations are now canvases"** when it is done. Converted canvases do not count toward your canvas limit.
+
+A converted canvas keeps:
+
+- The title and summary, and the Completed or Archived status.
+- The investigation notes, as the canvas notes.
+- The linked searches, as entities (up to 500, most recent first).
+- The files, as encrypted evidence. Files over 10 MB are skipped.
+
+The original investigation is left unchanged. Old `/projects` links open the matching canvas. See [Investigations moved to Canvas](/collaboration/investigation-projects) for details.
+
+## Where to go next
+
+<Steps>
+  <Step title="Create your first canvas">
+    Follow [Getting started](/canvas/getting-started) to create a canvas and find your way around the editor.
+  </Step>
+  <Step title="Bring in what you already found">
+    [Import a past search](/canvas/searches-modules-tools#import-a-search) or [paste a list of selectors](/canvas/entities-links#paste-or-import-a-list).
+  </Step>
+  <Step title="Write the report">
+    When the picture is clear, [export a report](/canvas/reports-exports).
+  </Step>
+</Steps>
